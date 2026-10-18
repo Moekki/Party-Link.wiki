@@ -11,6 +11,7 @@ All keys can be changed in **Options → Controls → Key Binds → PartyLink**.
 | Send Danger Ping | *unbound* | Red danger ping |
 | Send Target Ping | *unbound* | Yellow "go here" ping |
 | Send Loot Ping | *unbound* | Green loot ping |
+| Open HUD Settings | *unbound* | Open the [HUD settings](HUD-Settings) directly, also without a party |
 
 > **P and Social Interactions:** vanilla also uses **P** for *Social Interactions*. On a server with PartyLink, PartyLink wins and opens its own screen. On servers without PartyLink, P works as in vanilla.
 
@@ -35,17 +36,12 @@ Settings that the server disabled (shared XP, party PvP, public parties) are gre
 
 ### Personal HUD
 
-Only for you, saved on the server per player.
+Two buttons lead to your personal HUD settings (since 2.0.0 they are saved on your computer, not on the server):
 
-| Setting | Effect |
+| Button | Effect |
 |---|---|
-| HUD | Show or hide the party HUD (pings are still shown) |
-| Player Heads | Skins or initials in the HUD |
-| Size | Small, Medium, Large |
-| Color | Blue, Green, Red – also used for your normal ping markers |
-| Glow | Outline party members through walls |
-| Ping Sound | Play a sound when a ping arrives |
-| HUD Position | Arrow buttons move the HUD, ◎ resets it |
+| **HUD & Design...** | Opens the [HUD settings](HUD-Settings): design, displayed values, size, position, pings and glow |
+| **Move HUD...** | Opens the [HUD editor](HUD-Settings#moving-the-hud) to drag the HUD with the mouse |
 
 ### Members
 

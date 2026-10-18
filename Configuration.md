@@ -4,7 +4,7 @@ The server config is `config/partylink.properties`. It is created on the first s
 
 Apply changes with **`/party admin reload`** or a restart.
 
-> The config only exists on the server (or in singleplayer). Personal HUD settings are not in this file; players change them in the [settings screen](Controls-and-Settings).
+> The config only exists on the server (or in singleplayer). Personal HUD settings are not in this file: every player has their own `config/partylink-client.json`, see [HUD Settings](HUD-Settings#the-file-partylink-clientjson).
 
 ## General
 

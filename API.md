@@ -18,8 +18,9 @@ The API is **identical on Fabric, Forge and NeoForge** and on all Minecraft vers
 |---|---|---|
 | 1 | 1.0 – 1.1 | queries, 8 notification events |
 | 2 | 1.2 | party control, offline queries, custom data, cancellable events, client API |
+| 3 | 2.0 | client HUD API: hide the HUD, HUD position, HUD enabled, accent color (see [Client API](API-Client#hud-since-api-3)) |
 
-Methods added in version 2 are marked `@since 2` in the Javadoc. If you support older PartyLink versions, check the version first:
+Methods added in version 2 are marked `@since 2` in the Javadoc, the client HUD methods of version 3 say *since API version 3*. If you support older PartyLink versions, check the version first:
 
 ```java
 if (PartyLinkApi.API_VERSION >= 2) {
@@ -34,16 +35,16 @@ PartyLink is an optional dependency for most mods. Compile against the PartyLink
 **Fabric (Loom)**
 ```groovy
 dependencies {
-    modCompileOnly files("libs/partylink-1.2.0.jar")
+    modCompileOnly files("libs/partylink-fabric-26.3-2.0.0.jar")
     // for testing in your dev client:
-    // modLocalRuntime files("libs/partylink-1.2.0.jar")
+    // modLocalRuntime files("libs/partylink-fabric-26.3-2.0.0.jar")
 }
 ```
 
 **Forge / NeoForge (ModDevGradle, ForgeGradle)**
 ```groovy
 dependencies {
-    compileOnly files("libs/partylink-neoforge-26.3-1.2.0.jar")
+    compileOnly files("libs/partylink-neoforge-26.3-2.0.0.jar")
 }
 ```
 
@@ -97,4 +98,4 @@ public final class MyPartyLinkCompat {
 
 ## Example: Solo Mining
 
-Solo Mining uses `PartyLinkApi.getOnlinePartyMembers` to let party members enter each other's gates and `PartyLinkApi.areInSameParty` to group players. These API 1 methods work unchanged in 1.2.
+Solo Mining uses `PartyLinkApi.getOnlinePartyMembers` to let party members enter each other's gates and `PartyLinkApi.areInSameParty` to group players. These API 1 methods work unchanged in 1.2 and 2.0.

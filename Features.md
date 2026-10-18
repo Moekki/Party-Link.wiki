@@ -30,14 +30,20 @@ A party has one **owner**, any number of **managers** and **members** (up to `ma
 
 ## Party HUD
 
-The HUD on the left side of the screen shows every member with:
+The HUD shows every member with:
 
 - player head (or initials when the skin is not available)
 - name, owner marker ◆
 - health, level, XP progress and XP missing to the next level
 - distance in blocks (`--` in another dimension or offline)
 
-Which values are shown is a **party rule** (set by owner/managers). Size, color, position, visibility and player heads are **personal** settings. See [Controls & Settings](Controls-and-Settings).
+Which values may be shown is a **party rule** (set by owner/managers). Everything else is up to each player in the [HUD settings](HUD-Settings) (since 2.0.0):
+
+- three designs (Futuristic, Classic, Minimal), any accent color, background opacity, animations and text shadow
+- detailed or compact layout, every value on/off, sorting, max. rows, hide yourself or offline members
+- scale, width and a free position with nine screen anchors, set by dragging the HUD with the mouse
+
+Other mods can add their own lines to the HUD, hide it temporarily or read its position through the [Client API](API-Client).
 
 ## Party chat
 
@@ -52,7 +58,7 @@ Press **G** (or `/party ping`) to mark the block you are looking at (up to 96 bl
 
 | Type | Color | How to send |
 |---|---|---|
-| Normal | your HUD color | **G**, `/party ping` |
+| Normal | your HUD accent color | **G**, `/party ping` |
 | Danger | red | own key (unbound by default), `/party ping danger` |
 | Target ("go here") | yellow | own key, `/party ping target` |
 | Loot | green | own key, `/party ping loot` |
@@ -60,7 +66,7 @@ Press **G** (or `/party ping`) to mark the block you are looking at (up to 96 bl
 
 - Every player has one active ping; a new ping replaces the old one. Death markers are kept separately.
 - When a member dies, the party gets a death marker for `deathPingDurationSeconds` (default 120 s) and a chat message with the coordinates (`deathMessageToParty`).
-- An optional sound plays when a ping arrives (personal setting **Ping Sound**).
+- An optional sound plays when a ping arrives. Sound, volume, marker size and labels are personal [HUD settings](HUD-Settings#pings--world).
 - `pingCooldownSeconds` limits ping spam (default 1 s).
 
 ## Party teleport
@@ -73,7 +79,7 @@ Server owners can disable teleports, skip the accept step (`teleportRequireAccep
 
 ## Glow
 
-With the personal setting **Glow** (on by default) other party members get the glowing outline, so you can see them through walls. It is purely client-side: nobody else sees it and nothing is sent to the server.
+With the personal [HUD setting](HUD-Settings#pings--world) **Glow** (on by default) other party members get the glowing outline, so you can see them through walls. It is purely client-side: nobody else sees it and nothing is sent to the server.
 
 ## Shared XP
 

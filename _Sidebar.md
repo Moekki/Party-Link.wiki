@@ -4,6 +4,7 @@
 - [Features](Features)
 - [Commands](Commands)
 - [Controls & Settings](Controls-and-Settings)
+- [HUD Settings](HUD-Settings)
 
 **Server owners**
 - [Installation](Installation)

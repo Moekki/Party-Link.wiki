@@ -2,7 +2,7 @@
 
 `com.mki.partylink.api.client.PartyLinkClientApi` (since API 2). Use it **only from client code** (on Fabric: your client entrypoint / client source set; on Forge/NeoForge: behind a `Dist.CLIENT` check). Call it on the client/render thread.
 
-The data comes from the server's party sync (about once per second), so it is empty on servers without PartyLink or when the player hid the HUD with `/party hud off`.
+The data comes from the server's party sync (about once per second), so it is empty on servers without PartyLink or when the player stopped the sync with `/party hud off`. Hiding the HUD in the [HUD settings](HUD-Settings) does **not** empty it.
 
 ## Queries
 
@@ -54,3 +54,33 @@ PartyLinkClientApi.registerHudLineProvider(member -> {
 ```
 
 The values you show must come from your own sync – PartyLink only sends its own member data.
+
+## HUD (since API 3)
+
+PartyLink 2.0 adds methods to work together with the party HUD:
+
+| Method | Description |
+|---|---|
+| `setHudSuppressed(String key, boolean suppressed)` | Hide the party HUD while at least one key suppresses it, e.g. during a cutscene or while your own full-screen overlay is open. Use a unique key (your mod id) and call it again with `false` to show the HUD. Ping markers stay visible |
+| `isHudSuppressed()` | `boolean` – any mod currently suppresses the HUD |
+| `isHudEnabled()` | `boolean` – the player turned the HUD on in the [HUD settings](HUD-Settings) |
+| `getHudBounds()` | `Optional<PartyHudBounds>` – where the HUD was drawn in the last frame, in GUI-scaled pixels. Empty when it was not drawn (no party, hidden, suppressed, F1) |
+| `getHudAccentColor()` | `int` – the player's HUD accent color as `0xRRGGBB`, so your add-on can match the design |
+
+`PartyHudBounds` is a record: `x`, `y`, `width`, `height`, plus `contains(double x, double y)`.
+
+```java
+// Keep your own HUD element away from the party HUD
+PartyLinkClientApi.getHudBounds().ifPresent(bounds -> {
+    if (bounds.contains(myX, myY)) {
+        myY = bounds.y() + bounds.height() + 4;
+    }
+});
+
+// Hide the party HUD while your boss intro plays
+PartyLinkClientApi.setHudSuppressed("mymod", true);
+// ... later
+PartyLinkClientApi.setHudSuppressed("mymod", false);
+```
+
+Check `PartyLinkApi.API_VERSION >= 3` before calling these methods if your mod also supports PartyLink 1.2.

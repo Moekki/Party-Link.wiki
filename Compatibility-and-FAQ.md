@@ -21,8 +21,8 @@ That happens on servers without PartyLink, or when you are not using the same Pa
 
 **I don't see the HUD.**
 - You must be in a party (`/party list`).
-- PartyLink must be installed on your client **and** the server, in compatible versions (1.2.x with 1.2.x).
-- Check `/party hud on` and the *HUD* toggle in the settings screen.
+- PartyLink must be installed on your client **and** the server, in compatible versions (1.2.x or 2.0.x on both sides).
+- Check `/party hud on` and the *HUD* switch in the [HUD settings](HUD-Settings#display).
 - F1 (hide GUI) also hides the party HUD.
 
 **A ping doesn't show up.**
@@ -37,8 +37,14 @@ No, 8 is the maximum (`maxPartySize` 2–8) so the HUD stays readable.
 **How do I reset everything?**
 Disband parties with `/party admin disband <player>`, or set `keepParties=false` and restart (this deletes all parties).
 
-**Do mods need to be updated for 1.2?**
-No. The API is backwards compatible; mods built for API version 1 keep working.
+**Do mods need to be updated for 1.2 or 2.0?**
+No. The API is backwards compatible; mods built for API version 1 or 2 keep working.
+
+**Where are my HUD settings after updating to 2.0?**
+They were copied from the server into `config/partylink-client.json` on your computer the first time you joined your party with 2.0. From then on they are the same on every server. See [HUD Settings](HUD-Settings#upgrading-from-1x).
+
+**The HUD is in the way / off screen.**
+Open the HUD settings and use **Move HUD...** to drag it, or **Reset Position**. Deleting `config/partylink-client.json` restores all HUD defaults.
 
 ## Reporting bugs
 
